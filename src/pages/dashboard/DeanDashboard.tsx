@@ -1,0 +1,1 @@
+export const DeanDashboard = () => <div className="p-8">Dean Dashboard</div>;
