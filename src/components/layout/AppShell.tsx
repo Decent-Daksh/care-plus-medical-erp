@@ -2,9 +2,16 @@ import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { cn } from '@/utils/cn';
+import { useAuthStore } from '@/store/authStore';
+import { DemoPasscodeGate } from '@/components/auth/DemoPasscodeGate';
 
 export const AppShell: React.FC = () => {
   const [collapsed, setCollapsed] = useState(false);
+  const isDemoUnlocked = useAuthStore(s => s.isDemoUnlocked);
+
+  if (!isDemoUnlocked) {
+    return <DemoPasscodeGate />;
+  }
 
   return (
     <div className="flex min-h-screen bg-neutral-50">

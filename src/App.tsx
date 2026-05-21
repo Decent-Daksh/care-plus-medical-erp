@@ -1,11 +1,9 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import { useEffect } from 'react';
 
 // Layout & Core
 import { AppShell } from './components/layout/AppShell';
 import { DashboardRouter } from './pages/dashboard/DashboardRouter';
-import { useAuthStore } from './store/authStore';
 
 // SIS (Module 1)
 import { StudentProfile360 } from './pages/sis/StudentProfile360';
@@ -17,14 +15,13 @@ import AcademicDashboard from './modules/academic/AcademicDashboard';
 // LMS (Module 4 placeholder)
 import LMSDashboard from './modules/lms/LMSDashboard';
 
+// New Modules (Task 5)
+import {ClinicalDashboard} from './modules/clinical/ClinicalDashboard';
+import {HRDashboard} from './modules/hr/HRDashboard';
+import {ExamDashboard} from './modules/exam/ExamDashboard';
+import {FinanceDashboard} from './modules/finance/FinanceDashboard';
+
 function App() {
-  const login = useAuthStore((state) => state.login);
-
-  useEffect(() => {
-    // Auto-login as system_admin for development purposes
-    login('system_admin');
-  }, [login]);
-
   return (
     <BrowserRouter>
       <Toaster position="top-right" />
@@ -43,10 +40,17 @@ function App() {
           {/* Learning Management (Module 4) */}
           <Route path="/lms" element={<LMSDashboard />} />
 
-          {/* 
-              Future Module 3 (Clinical) will be added here like this:
-              <Route path="/clinical" element={<ClinicalDashboard />} /> 
-          */}
+          {/* Clinical Training (Module 3) */}
+          <Route path="/clinical" element={<ClinicalDashboard />} /> 
+          
+          {/* HR & Faculty */}
+          <Route path="/hr" element={<HRDashboard />} />
+          
+          {/* Examination */}
+          <Route path="/exam" element={<ExamDashboard />} />
+          
+          {/* Finance & Fees */}
+          <Route path="/finance" element={<FinanceDashboard />} />
         </Route>
       </Routes>
     </BrowserRouter>
